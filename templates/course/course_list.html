@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Online Course Management System</title>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Online Course Management System</h1>
+            <a class="button" href="{% url 'course_create' %}">Create Course</a>
+        </div>
+
+        <div class="course-list">
+            {% for course in courses %}
+                <div class="course-card">
+                    {% if course.photo %}
+                        <img class="course-photo" src="{{ course.photo.url }}" alt="{{ course.name }}">
+                    {% else %}
+                        <p>No photo</p>
+                    {% endif %}
+                    <h2>{{ course.name }}</h2>
+                    <p>Category: {{ course.category.name }}</p>
+                    <p>Price: {{ course.price }}</p>
+                    <div class="actions">
+                        <a class="button" href="{% url 'course_update' course.id %}">Update</a>
+                        <form method="post" action="{% url 'course_delete' course.id %}">
+                            {% csrf_token %}
+                            <button class="delete-button" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No courses yet</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
