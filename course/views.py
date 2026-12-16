@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Course, Category
+from django.db.models import Count,Avg,Min,Max
 
 
 def course_list(request):
@@ -37,7 +38,6 @@ def course_list(request):
         'to_price': to_price,
         'order': order,
     })
-
 
 def course_create(request):
     categories = Category.objects.all()
@@ -77,3 +77,13 @@ def course_delete(request, pk):
         return redirect('course_list')
 
     return redirect('course_list')
+
+
+def statistics(request):
+    result = Course.objects.aggregate(
+        total = Count('id'),
+        max_price = Max('price'),
+        min_price = Min('price')
+    )
+
+    return render(request, 'course/statistics.html', {'result':result})

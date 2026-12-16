@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Statistics</title>
+</head>
+<body>
+    <div class="container">
+    <h1>Statistics</h1>
+    <div class="statistics">
+        <div>
+            <h2>Total</h2>
+            <p>{{ result.total }}</p>
+        </div>
+        <div>
+            <h2>maximum</h2>
+            <p>{{ result.max_price}}</p>
+        </div>
+        <div>
+            <h2>Minimum</h2>
+            <p>{{ result.min_price }}</p>
+        </div>
+    </div>
+    <a href="{% url 'course_list' %}">Back to list</a>
+
+</div>
+</body>
+</html>

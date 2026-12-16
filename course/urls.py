@@ -6,4 +6,5 @@ urlpatterns = [
     path('create-course', views.course_create, name='course_create'),
     path('update-course/<int:pk>', views.course_update, name='course_update'),
     path('delete-course/<int:pk>', views.course_delete, name='course_delete'),
+    path('statistics/', views.statistics, name='statistics'),
 ]
