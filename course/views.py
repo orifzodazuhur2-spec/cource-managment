@@ -3,9 +3,40 @@ from .models import Course, Category
 
 
 def course_list(request):
+    categories = Category.objects.all()
     courses = Course.objects.all()
+    q = request.GET.get('q', '').strip()
+    if q:
+        courses = courses.filter(name__icontains=q)
 
-    return render(request, 'course/course_list.html', {'courses': courses})
+    category = request.GET.get('category_id', '')
+    if category.isdigit():
+        category = int(category)
+        courses = courses.filter(category__id=category)
+
+    from_price = request.GET.get('from_price')
+    if from_price:
+        courses = courses.filter(price__gte=from_price)
+
+    to_price = request.GET.get('to_price')
+    if to_price:
+        courses = courses.filter(price__lte=to_price)
+
+    order = request.GET.get('order')
+    if order == 'price':
+        courses = courses.order_by('-price')
+    elif order == 'name':
+        courses = courses.order_by('name')
+
+    return render(request, 'course/course_list.html', {
+        'courses': courses,
+        'categories': categories,
+        'selected_category': category,
+        'q': q,
+        'from_price': from_price,
+        'to_price': to_price,
+        'order': order,
+    })
 
 
 def course_create(request):
